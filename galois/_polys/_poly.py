@@ -1299,7 +1299,7 @@ class Poly:
         return sparse_poly_to_str(self.nonzero_degrees, self.nonzero_coeffs)
 
 
-class DensePoly(Poly):
+class DensePoly():
     """
     Implementation of dense polynomials over Galois fields.
     """
