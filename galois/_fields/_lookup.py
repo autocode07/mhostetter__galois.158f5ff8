@@ -297,7 +297,7 @@ class LookupMeta(CalculateMeta):
         else:
             ORDER = LOG.size
             m = LOG[a]
-            return EXP[(m * b) % (ORDER - 1)]  # TODO: Do b % (ORDER - 1) first? b could be very large and overflow int64
+            return EXP[(m * b) / (ORDER - 1)]
 
     @staticmethod
     @numba.extending.register_jitable(inline="always")
