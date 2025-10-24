@@ -97,12 +97,6 @@ class FunctionMeta(UfuncMeta):
 
         return cls._FUNCTION_CACHE_CALCULATE[key]
 
-    def _function_python(cls, name):
-        """
-        Returns a pure-python function using explicit calculation.
-        """
-        return getattr(cls, f"_{name}_calculate")
-
     ###############################################################################
     # Function routines
     ###############################################################################
@@ -315,19 +309,6 @@ class FunctionMeta(UfuncMeta):
                     C[i,j] = ADD(C[i,j], MULTIPLY(A[i,k], B[k,j], *args), *args)
 
         return C
-
-    @staticmethod
-    @numba.extending.register_jitable(inline="always")
-    def _convolve_calculate(a, b, ADD, MULTIPLY, CHARACTERISTIC, DEGREE, IRREDUCIBLE_POLY):
-        args = CHARACTERISTIC, DEGREE, IRREDUCIBLE_POLY
-        dtype = a.dtype
-
-        c = np.zeros(a.size + b.size - 1, dtype=dtype)
-        for i in range(a.size):
-            for j in range(b.size - 1, -1, -1):
-                c[i + j] = ADD(c[i + j], MULTIPLY(a[i], b[j], *args), *args)
-
-        return c
 
     @staticmethod
     @numba.extending.register_jitable(inline="always")
