@@ -10,7 +10,7 @@ from ._dtypes import DTYPES
 RECIPROCAL = lambda a, *args: 1 / a
 
 
-class GFpMeta(FieldClass, DirMeta):
+class GFpMeta(DirMeta):
     """
     An metaclass for all GF(p) classes.
     """
